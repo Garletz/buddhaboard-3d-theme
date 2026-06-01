@@ -1,0 +1,89 @@
+/* =============================================
+   BUDDHACHANNEL — BRAND DESIGN TOKENS
+   
+   Source of truth for all brand colours, fonts,
+   spacing & radii. Extracted from the official
+   logo: orange flame (#F7941D) inside a bordeaux
+   circle (#8B2020) with two dots.
+   
+   Every CSS file should reference these tokens
+   instead of hardcoding hex values.
+   ============================================= */
+
+:root {
+    /* ── Brand Primary — Orange (flamme logo) ──── */
+    --bc-orange:            #F7941D;
+    --bc-orange-hover:      #E67E00;
+    --bc-orange-light:      #FFAB40;
+    --bc-orange-subtle:     #FFF3E0;
+    --bc-orange-rgb:        247, 148, 29;
+
+    /* ── Brand Secondary — Bordeaux (cercle logo) ─ */
+    --bc-bordeaux:          #8B2020;
+    --bc-bordeaux-hover:    #A63030;
+    --bc-bordeaux-light:    #C04040;
+    --bc-bordeaux-subtle:   #F5E0E0;
+    --bc-bordeaux-rgb:      139, 32, 32;
+
+    /* ── Platform Gold (existing palette) ────────── */
+    --bc-gold:              #DCC890;
+    --bc-gold-light:        #FBEBC2;
+    --bc-gold-lighter:      #FDF3D7;
+    --bc-gold-dark:         #C9A227;
+    --bc-gold-deep:         #D4BC82;
+
+    /* ── Neutrals ────────────────────────────────── */
+    --bc-cream:             #FDF8EE;
+    --bc-white:             #FFFFFF;
+    --bc-bg-card:           #FEFBF3;
+    --bc-bg-card-end:       #F8F0D8;
+
+    /* ── Text ────────────────────────────────────── */
+    --bc-text-primary:      #4A3D28;
+    --bc-text-secondary:    #6A5A3A;
+    --bc-text-muted:        #999999;
+    --bc-text-body:         #4A4A4A;
+    --bc-text-light:        #BBBBBB;
+
+    /* ── Semantic / Functional ───────────────────── */
+    --bc-success:           #059669;
+    --bc-info:              #3B82F6;
+    --bc-warning:           #D4A017;
+    --bc-danger:            #EF5350;
+
+    /* ── Social Media ────────────────────────────── */
+    --bc-youtube:           #FF0000;
+    --bc-youtube-dark:      #CC0000;
+    --bc-facebook:          #1877F2;
+    --bc-facebook-dark:     #1565C0;
+
+    /* ── Typography ──────────────────────────────── */
+    --bc-font-primary:      'Inter', system-ui, -apple-system, sans-serif;
+    --bc-font-display:      'Outfit', 'Inter', system-ui, sans-serif;
+
+    /* ── Borders & Radii ─────────────────────────── */
+    --bc-radius-xs:         4px;
+    --bc-radius-sm:         6px;
+    --bc-radius-md:         10px;
+    --bc-radius-lg:         16px;
+    --bc-radius-xl:         24px;
+    --bc-radius-full:       50%;
+
+    /* ── Shadows ─────────────────────────────────── */
+    --bc-shadow-card:       0 8px 0 var(--bc-gold-deep),
+                            0 10px 0 #c9b078,
+                            0 16px 28px rgba(0, 0, 0, 0.18);
+    --bc-shadow-card-hover: 0 10px 0 var(--bc-gold-deep),
+                            0 12px 0 #c9b078,
+                            0 20px 36px rgba(0, 0, 0, 0.22);
+    --bc-shadow-float:      0 8px 32px rgba(0, 0, 0, 0.12),
+                            0 2px 8px rgba(0, 0, 0, 0.06);
+    --bc-shadow-glow:       0 0 28px rgba(251, 235, 194, 0.35);
+
+    /* ── Transitions ─────────────────────────────── */
+    --bc-ease-smooth:       cubic-bezier(0.23, 1, 0.32, 1);
+    --bc-ease-bounce:       cubic-bezier(0.34, 1.56, 0.64, 1);
+    --bc-duration-fast:     150ms;
+    --bc-duration-base:     250ms;
+    --bc-duration-slow:     450ms;
+}

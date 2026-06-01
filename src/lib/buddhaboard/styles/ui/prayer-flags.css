@@ -1,0 +1,222 @@
+/* =============================================
+   Cordes + drapeaux — Matter.js (home desktop)
+   ============================================= */
+
+.prayer-flags-layer {
+	position: absolute;
+	inset: 0;
+	z-index: 11; /* au-dessus du plateau (z-index 10), sous menu / piliers */
+	overflow: visible;
+	pointer-events: none;
+}
+
+.prayer-flags-layer--ready .prayer-flag {
+	opacity: 1;
+}
+
+.prayer-flags-canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 1;
+}
+
+.prayer-flags-dom {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+}
+
+.prayer-flags-dom .prayer-flag {
+	pointer-events: auto;
+}
+
+/* — Drapeau suspendu à la corde — */
+.prayer-flag {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform: translate(-50%, 0);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	pointer-events: auto;
+	cursor: grab;
+	touch-action: none;
+	opacity: 0;
+	transition: opacity 0.35s ease;
+	z-index: 2;
+	filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.14));
+}
+
+.prayer-flag--dragging {
+	cursor: grabbing;
+	z-index: 20;
+	filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+}
+
+.prayer-flag--dragging .prayer-flag__banner,
+.prayer-flag--dragging .prayer-flag__string {
+	animation: none;
+}
+
+.prayer-flag__string {
+	display: block;
+	width: 1.5px;
+	height: clamp(8px, 1.8vh, 14px);
+	background: linear-gradient(180deg, #7a5f4a 0%, #4a382c 100%);
+	border-radius: 1px;
+	transform-origin: top center;
+	animation: prayer-string-sway 4.8s ease-in-out infinite;
+	animation-delay: var(--wave-delay, 0s);
+}
+
+/* Étendard allongé (style lungta) */
+.prayer-flag__banner {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 5px;
+	width: clamp(34px, 3.6vw, 46px);
+	min-height: clamp(78px, 10vh, 104px);
+	padding: 6px 5px 14px;
+	background:
+		linear-gradient(
+			175deg,
+			color-mix(in srgb, var(--fabric, #f8f4ec) 92%, white) 0%,
+			var(--fabric, #f8f4ec) 45%,
+			color-mix(in srgb, var(--fabric, #f8f4ec) 88%, #8a7a62) 100%
+		);
+	border: 1px solid rgba(60, 45, 30, 0.18);
+	border-radius: 2px 2px 3px 3px;
+	box-shadow:
+		0 3px 10px rgba(0, 0, 0, 0.14),
+		inset 0 1px 0 rgba(255, 255, 255, 0.55),
+		inset 0 -2px 4px rgba(0, 0, 0, 0.04);
+	transform-origin: top center;
+	will-change: transform;
+}
+
+.prayer-flags-layer--ready .prayer-flag:not(.prayer-flag--dragging) .prayer-flag__banner {
+	animation: prayer-flag-wave 5.4s ease-in-out infinite;
+	animation-delay: var(--wave-delay, 0s);
+}
+
+/* Franges en bas de l'étendard */
+.prayer-flag__banner::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 7px;
+	background: inherit;
+	clip-path: polygon(
+		0 0,
+		100% 0,
+		96% 100%,
+		88% 35%,
+		76% 100%,
+		64% 30%,
+		52% 100%,
+		40% 35%,
+		28% 100%,
+		16% 30%,
+		8% 100%,
+		0 0
+	);
+	opacity: 0.92;
+	pointer-events: none;
+}
+
+.prayer-flag__banner::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(105deg, rgba(255, 255, 255, 0.12) 0%, transparent 42%);
+	pointer-events: none;
+}
+
+.prayer-flag__crest {
+	display: flex;
+	justify-content: center;
+	padding: 2px 0 1px;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.prayer-flag__img {
+	display: block;
+	width: 100%;
+	max-width: 38px;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 2px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	image-rendering: auto;
+	pointer-events: none;
+	user-select: none;
+}
+
+.prayer-flag__label {
+	flex: 1;
+	font-family: var(--bc-font-primary, "Inter", sans-serif);
+	font-size: clamp(7px, 0.95vw, 9px);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: 0.01em;
+	text-align: center;
+	color: #2a2218;
+	padding: 0 1px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+	-webkit-box-pack: center;
+	word-break: break-word;
+	pointer-events: none;
+	user-select: none;
+}
+
+.prayer-flag__label[dir="rtl"] {
+	font-size: clamp(8px, 1.05vw, 10px);
+}
+
+@keyframes prayer-flag-wave {
+	0%,
+	100% {
+		transform: rotate(-1.8deg);
+	}
+	50% {
+		transform: rotate(1.8deg);
+	}
+}
+
+@keyframes prayer-string-sway {
+	0%,
+	100% {
+		transform: rotate(-0.8deg);
+	}
+	50% {
+		transform: rotate(0.8deg);
+	}
+}
+
+@media (max-width: 1100px) {
+	.prayer-flags-layer {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.prayer-flag__banner,
+	.prayer-flag__string {
+		animation: none;
+	}
+}

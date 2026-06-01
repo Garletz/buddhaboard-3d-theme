@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-card: #ffffff;
+  --color-primary: #000000;
+  --color-muted: #f0f0f0;
+  --color-muted-foreground: #666666;
+  --color-bc-orange: #F7941D; /* Buddhachannel Orange — from logo */
+  --color-border: #000000;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --border: #000000;
+  --selection-bg: #EC6200;
+  --selection-text: #ffffff;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Swiss Grid Utilities */
+.swiss-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.swiss-border {
+  border: 1.5px solid var(--border);
+}
+
+.swiss-border-b {
+  border-bottom: 1.5px solid var(--border);
+}
+
+.swiss-border-t {
+  border-top: 1.5px solid var(--border);
+}
+
+/* Minimalist interaction */
+button, a {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Pretext Canvas Container (Hidden but used for measurement) */
+#pretext-canvas-container {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}

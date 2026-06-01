@@ -1,0 +1,33 @@
+/* =============================================
+   BACKGROUND – Mountain panorama
+   Covers the full viewport. The mountains should
+   be clearly visible above the platform.
+   ============================================= */
+
+.background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.background__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+}
+
+/* Diaporama d’essai (BackgroundSlideshow) */
+.background__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    will-change: opacity;
+}
+
+.background__slide--active {
+    opacity: 1;
+}

@@ -1,0 +1,77 @@
+/* =============================================
+   Mascotte de langue — chat Rive (home desktop)
+   Canvas positionné au-dessus du drapeau actif.
+   ============================================= */
+
+#lang-mascot {
+	position: absolute;
+
+	/**
+	 * left/top = ropeLink.position (point d'attache corde).
+	 * translate(-50%, -78%) → bas du canvas sur ce point, 
+	 * compensant l'espace vide interne de l'artboard Rive.
+	 * scaleX(-1) ajouté en JS pour le déplacement gauche.
+	 */
+	transform: translate(-50%, -78%);
+
+	/* Dimensions du canvas CSS — Rive gère le rendu interne */
+	width: 72px;
+	height: 72px;
+
+	/* Permet de cliquer sur le chat directement pour l'animation */
+	pointer-events: auto;
+	cursor: pointer;
+	z-index: 30;
+	background: transparent;
+
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+
+/* Visible dès que la couche de drapeaux est prête */
+.prayer-flags-layer--ready #lang-mascot {
+	opacity: 1;
+}
+
+/* Pas d'animation si l'utilisateur le préfère */
+@media (prefers-reduced-motion: reduce) {
+	#lang-mascot { transition: none; }
+}
+
+/* Masqué sur mobile (même seuil que les drapeaux) */
+@media (max-width: 1100px) {
+	#lang-mascot { display: none; }
+}
+
+/* ─────────────────────────────────────────────────────
+   Zone de navigation : image du pays à l'intérieur
+   de l'étendard tibétain.
+   - cursor: pointer sur le crest  → "clic = navigation"
+   - cursor: grab  sur le reste    → conservé depuis prayer-flags.css
+   ───────────────────────────────────────────────────── */
+
+.prayer-flag__crest {
+	cursor: pointer;
+}
+
+.prayer-flag__img {
+	transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.prayer-flag__crest:hover .prayer-flag__img {
+	transform: scale(1.12);
+	box-shadow:
+		0 0 0 2px rgba(247, 148, 29, 0.88),
+		0 2px 5px rgba(0, 0, 0, 0.22);
+}
+
+.prayer-flag__crest:active .prayer-flag__img {
+	transform: scale(0.95);
+}
+
+/* ── Halo orange sur le drapeau de la locale active ─── */
+.prayer-flag--active-locale {
+	filter:
+		drop-shadow(0 0 5px rgba(247, 148, 29, 0.75))
+		drop-shadow(0 3px 6px rgba(0, 0, 0, 0.14));
+}
